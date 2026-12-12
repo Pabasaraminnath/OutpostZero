@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://b0pm0waf3tugt"]
+
+[ext_resource type="Script" uid="uid://i3rvq7s0uf4y" path="res://scenes/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://dsgael086nig7" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://82iwpgyt1ohe" path="res://scenes/enemy.tscn" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://dg3ec2cnw55mi" path="res://assets/images/player/cabin.png" id="4_jyhfs"]
+[ext_resource type="AudioStream" uid="uid://chhwh6csgbj6y" path="res://assets/Audio/shoot.mp3" id="4_tefeu"]
+[ext_resource type="AudioStream" uid="uid://ce0xir2tvrrlv" path="res://assets/Audio/gameover.mp3" id="6_o6xl0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+bg_color = Color(0.20745671, 0.46544206, 0.7323826, 0.9137255)
+
+[node name="Main" type="Node2D" unique_id=1062540064]
+script = ExtResource("1_0wfyh")
+enemyTemplate = ExtResource("2_0wfyh")
+
+[node name="player" parent="." unique_id=171191368 instance=ExtResource("1_o5qli")]
+position = Vector2(219, 117)
+
+[node name="shoot" type="AudioStreamPlayer" parent="player" unique_id=1888118430]
+stream = ExtResource("4_tefeu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=33165755]
+
+[node name="Healthbar" type="ProgressBar" parent="CanvasLayer" unique_id=704393254]
+modulate = Color(0.21095222, 0.497369, 0.30577555, 1)
+self_modulate = Color(1, 1, 0, 1)
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 240.0
+offset_bottom = 47.0
+theme_override_colors/font_color = Color(0.9490196, 0.25882354, 0.9490196, 1)
+theme_override_styles/fill = SubResource("StyleBoxFlat_sugp2")
+value = 100.0
+show_percentage = false
+
+[node name="Gameover" type="ColorRect" parent="CanvasLayer" unique_id=421511352]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.003921569)
+
+[node name="Label" type="Label" parent="CanvasLayer/Gameover" unique_id=349716622]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 250.0
+offset_right = 626.0
+offset_bottom = 317.0
+theme_override_colors/font_color = Color(0.731845, 0.3269827, 0.91972417, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/Gameover" unique_id=1643299787]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 320.0
+offset_right = 570.0
+offset_bottom = 370.0
+text = "RESTART
+"
+
+[node name="Wavelabel1" type="Label" parent="CanvasLayer" unique_id=472004841]
+offset_left = 250.0
+offset_top = 20.0
+offset_right = 369.99994
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0.6862745, 0.25882354, 0.15686275, 1)
+theme_override_constants/outline_size = 1
+text = "Wave 1"
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=101568563]
+offset_left = 600.0
+offset_top = 10.0
+offset_right = 665.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.15490761, 0.5390667, 0.6336057, 1)
+theme_override_constants/outline_size = 1
+text = "Score : 0"
+
+[node name="WaveAnnounce" type="Label" parent="CanvasLayer" unique_id=1270441401]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.0
+offset_top = -11.5
+offset_right = 174.0
+offset_bottom = 38.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.85490197, 0.25490198, 0.17254902, 1)
+theme_override_constants/outline_size = 1
+theme_override_constants/shadow_outline_size = 2
+theme_override_font_sizes/font_size = 32
+text = "Wave Incoming"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Background" type="Sprite2D" parent="." unique_id=393695508]
+z_index = -10
+position = Vector2(576, 324)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_jyhfs")
+
+[node name="gameover" type="AudioStreamPlayer" parent="." unique_id=1670330429]
+stream = ExtResource("6_o6xl0")
+volume_db = -5.0
