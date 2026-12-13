@@ -29,7 +29,7 @@ func _physics_process(delta):
 	move_and_slide()
 
 func processMovement():
-	var dir = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var dir = Input.get_vector("Left", "Rigth", "Up", "down")
 	velocity = dir * SPEED
 	if dir != Vector2.ZERO:
 		if abs(dir.x) >abs(dir.y):
