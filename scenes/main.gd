@@ -76,7 +76,6 @@ func _process(delta):
 func updateHealth():
 	hpBar.value = p.hp
 
-
 func spawnEnemy():
 	if enemyTemplate == null:
 		return
@@ -106,7 +105,6 @@ func spawnEnemy():
 
 func restartGame():
 	get_tree().reload_current_scene()
-
 
 func addScore(points):
 	scoreVal += points
